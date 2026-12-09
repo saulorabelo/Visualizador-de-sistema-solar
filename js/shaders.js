@@ -4,6 +4,7 @@
 import * as THREE from 'three';
  // TODO (Pessoa 3): trocar por ShaderMaterial com ruído animado (uTime)
 export function criarSol() {
+  
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
@@ -51,14 +52,16 @@ export function criarSol() {
     float graos = ruido(p * 45.0 - movimento * 1.4);
     float intensidade = smoothstep(0.15, 0.85, manchas * 0.65 + graos * 0.35);
 
-    vec3 laranja = vec3(0.94, 0.34, 0.07);
+    vec3 laranja = vec3(0.94, 0.34, 0.07);  
     vec3 dourado = vec3(1.0, 0.78, 0.32);
     gl_FragColor = vec4(mix(laranja, dourado, intensidade), 1.0);
   }
 `,
   });
 
-  return new THREE.Mesh(new THREE.SphereGeometry(10, 64, 64), material);
+
+  
+  return new THREE.Mesh(new THREE.SphereGeometry(10, 96, 96), material);
 }
 
 export function criarAtmosfera(raio) {
@@ -106,7 +109,8 @@ export function criarAtmosfera(raio) {
 // TODO (Pessoa 3): THREE.Points com posições aleatórias
 export function criarEstrelas(qtd = 5000) {
   const posicoes = new Float32Array(qtd * 3);
-  const raio = 1000;
+  const raioInterno = 1500;
+  const raioExterno = 30000;
 
   for (let i = 0; i < qtd; i++) {
     const y = Math.random() * 2 - 1;
@@ -114,9 +118,13 @@ export function criarEstrelas(qtd = 5000) {
     const horizontal = Math.sqrt(1 - y * y);
     const j = i * 3;
 
-    posicoes[j] = raio * horizontal * Math.cos(angulo);
-    posicoes[j + 1] = raio * y;
-    posicoes[j + 2] = raio * horizontal * Math.sin(angulo);
+    const fator = Math.cbrt(Math.random());
+    const raioAtual = raioInterno
+      + (raioExterno - raioInterno) * fator;
+
+    posicoes[j] = raioAtual * horizontal * Math.cos(angulo);
+    posicoes[j + 1] = raioAtual * y;
+    posicoes[j + 2] = raioAtual * horizontal * Math.sin(angulo);
   }
 
   const geometria = new THREE.BufferGeometry();
@@ -137,4 +145,48 @@ export function criarEstrelas(qtd = 5000) {
   const estrelas = new THREE.Points(geometria, material);
   estrelas.raycast = () => {}; // O fundo não intercepta cliques.
   return estrelas;
+}
+
+export function criarHaloSol(raio) {
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
+
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vPosicao;
+
+      void main() {
+        vec4 posicao = modelViewMatrix * vec4(position, 1.0);
+        vPosicao = posicao.xyz;
+        vNormal = normalMatrix * normal;
+        gl_Position = projectionMatrix * posicao;
+      }
+    `,
+
+    fragmentShader: `
+      varying vec3 vNormal;
+      varying vec3 vPosicao;
+
+      void main() {
+        vec3 direcaoCamera = normalize(-vPosicao);
+        float angulo = clamp(dot(normalize(vNormal), direcaoCamera), 0.0, 1.0);
+        float fresnel = pow(1.0 - angulo, 2.2);
+
+        vec3 amareloClaro = vec3(1.0, 0.86, 0.42);
+        vec3 laranjaForte = vec3(1.0, 0.44, 0.08);
+        vec3 cor = mix(amareloClaro, laranjaForte, fresnel);
+
+       float suave = pow(fresnel, 5.0);
+        gl_FragColor = vec4(cor, suave * 0.60);
+      }
+    `,
+  });
+
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(raio, 48, 32), material);
+  halo.name = 'Halo do Sol';
+  halo.raycast = () => {};
+  return halo;
 }

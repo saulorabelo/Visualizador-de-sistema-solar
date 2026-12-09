@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import Stats from 'three/addons/libs/stats.module.js';
 import { criarSistema } from './planets.js';
-import { criarSol, criarEstrelas, criarAtmosfera } from './shaders.js';
+import { criarSol, criarEstrelas, criarAtmosfera, criarHaloSol } from './shaders.js';
 import { criarUI } from './ui.js';
 
 // Estado compartilhado entre todos os módulos
@@ -16,7 +16,7 @@ const estado = {
 
 // --- Cena e câmera ---
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 3000);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100000);
 camera.position.set(0, 80, 160);
 
 // --- Renderer ---
@@ -40,8 +40,9 @@ scene.add(new THREE.PointLight(0xffffff, 3000, 0));
 
 // --- Objetos da cena (cada módulo é de uma pessoa) ---
 const sol = criarSol();
+sol.add(criarHaloSol(10.4));
 scene.add(sol);          // shaders.js  (Pessoa 3)
-scene.add(criarEstrelas(5000)); // shaders.js  (Pessoa 3)
+scene.add(criarEstrelas(30000)); // shaders.js  (Pessoa 3)
 const sistema = criarSistema(scene); 
 const terra = sistema.planetas.find((planeta) => planeta.nome === 'Terra');
 
