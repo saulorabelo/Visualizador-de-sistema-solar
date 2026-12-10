@@ -81,6 +81,9 @@ Assim que a janela do projeto inicializar, o usuário poderá interagir com o am
 
 ![Controles](imagens/controles.png)
 
+
+![Demonstração 2](imagens/gif2.gif)
+
 | Ação | Funcionalidade |
 |---|---|
 | Botão esquerdo + arrastar | Rotacionar a câmera ao redor do Sistema Solar. |
