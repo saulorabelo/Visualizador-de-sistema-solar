@@ -2,9 +2,7 @@
 // Painel lil-gui, clique nos planetas (raycasting), foco/acompanhamento da câmera e painel #info.
 // Contrato: criarUI(estado, contexto) retorna { atualizar(dt) }
 import * as THREE from 'three';
-import GUI from 'https://cdn.jsdelivr.net/npm/lil-gui@0.19/+esm';
-// Caso rode 100% offline com libs locais baixadas, use:
-// import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
+import { GUI } from 'three/addons/libs/lil-gui.module.min.js';
 
 const POSICAO_CAMERA_INICIAL = new THREE.Vector3(0, 80, 160);
 const ALVO_CAMERA_INICIAL = new THREE.Vector3(0, 0, 0);
