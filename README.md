@@ -1,5 +1,5 @@
 # Visualizador Interativo de Sistema Solar
-Projeto de Computação Gráfica desenvolvido utilizando WebGL, Three.js e Javascript, com o objetivo de representar o sistema solar em um ambiente tridimensional interativo. 
+Projeto de Computação Gráfica desenvolvido utilizando WebGL, Three.js e JavaScript, com o objetivo de representar o sistema solar em um ambiente tridimensional interativo. 
 
 Permite visualizar o Sol, os oito planetas e a Lua, acompanhando seus movimentos de órbita e explorando os elementos de cena por meio de controles interativos.
 
@@ -31,7 +31,7 @@ A aplicação não tem como objetivo reproduzir com precisão científica as dim
 
 - **Monitoramento de desempenho:** exibição da taxa de quadros por segundo (FPS).
 
-## Tecnologias Utiizadas
+## Tecnologias Utilizadas
 
 | Tecnologia | Finalidade |
 |---|---|
@@ -47,16 +47,22 @@ A aplicação não tem como objetivo reproduzir com precisão científica as dim
 - Navegador com suporte a WebGL
 - Python 3 ou outro servidor local instalado (como a extensão Live Server do Visual Studio Code)
 
-As bibliotecas externas utilizadas pelo projeto (Three.js, lil-gui e Stats.js) já estão disponibilizadas no diretório \libs.   
-Instalar o Node.js ou utilizar qualquer processo de compilação de projeto não necessário.
+As bibliotecas externas utilizadas pelo projeto (Three.js, lil-gui e Stats.js) já estão disponibilizadas no diretório \libs, permitindo o funcionamento da aplicação sem conexão com a internet.   
+Não é necessário instalar o Node.js nem utilizar ferramentas de compilação.
 
-##Instruções de execução
+## Instruções de execução
 
 Baixe o arquivo .zip do projeto e em seguida extraia o diretório. Abra o Prompt de Comando (Windows) ou o terminal (Linux) e execute:
+Windows: 
 ```bash
 python -m http.server 8000
 ```
-Abra o navegador e digite:
+Linux: 
+```bash
+python3 -m http.server 8000
+```
+
+Em seguida, abra o navegador e digite:
 ```bash
 http://localhost:8000
 ```
@@ -67,14 +73,6 @@ Não é recomendado abrir diretamente o arquivo HTML, tendo em vista que os mód
 Assim que a janela do projeto inicializar, o usuário poderá interagir com o ambiente das seguintes formas. 
 
 ### Exploração do Sistema Solar
-
-- Utilize os controles do mouse para explorar a cena:
-
-- Arrastar o mouse: rotacionar a visualização da câmera.
-
-- Rolar o botão central: aproximar ou afastar a câmera.
-
-- Selecionar um corpo celeste: visualizar suas informações no painel correspondente.
 
 **Controles do mouse:**
 
@@ -99,7 +97,7 @@ Por meio dos controles disponíveis na interface, é possível:
 
 ### Visualização dos efeitos gráficos
 
-O usuário poderá as diferentes características de cada corpo celeste, como as texturas planetárias, a atmosfera da Terra e os efeitos luminosos do Sol. 
+O usuário poderá observar as diferentes características de cada corpo celeste, como as texturas planetárias, a atmosfera da Terra e os efeitos luminosos do Sol. 
 
 ## Descrição dos principais arquivos
 
@@ -132,7 +130,7 @@ O visualizador possui finalidade didática e demonstrativa. Portanto, achou-se n
 
   ## Equipe do Projeto
 
-- Saulo josé Viegas Rabelo
+- Saulo José Viegas Rabelo
 - Marcelo Henrique Rufino Caveiro Xavier
 - Janio Luz Costa Filho
 - José Wanderson Ferreira Costa
