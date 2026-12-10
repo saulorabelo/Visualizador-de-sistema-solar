@@ -1,6 +1,6 @@
 # Visualizador Interativo de Sistema Solar
 
-![Tela inicial](imagens/inicio.jpg)
+![Tela inicial](imagens/inicio.png)
 
 Projeto de Computação Gráfica desenvolvido utilizando WebGL, Three.js e JavaScript, com o objetivo de representar o sistema solar em um ambiente tridimensional interativo. 
 
@@ -79,6 +79,8 @@ Assim que a janela do projeto inicializar, o usuário poderá interagir com o am
 
 **Controles do mouse:**
 
+![Controles](imagens/controles.png)
+
 | Ação | Funcionalidade |
 |---|---|
 | Botão esquerdo + arrastar | Rotacionar a câmera ao redor do Sistema Solar. |
@@ -97,6 +99,8 @@ Por meio dos controles disponíveis na interface, é possível:
 - Exibir ou ocultar as órbitas dos planetas.
 
 - Ajustar a visualização da cena.
+
+![Demonstração 1](imagens/gif1.gif)
 
 ### Visualização dos efeitos gráficos
 
